@@ -4,7 +4,8 @@ import {
   Heart, Music, HandHeart, BookOpen, Users, Sprout,
   ShieldCheck, Sparkles, Menu, X, PlayCircle, Gift,
   ShoppingBag, ArrowRight, CheckCircle2,
-  HeartHandshake, ShoppingBasket, GraduationCap, Star, Home, Leaf
+  HeartHandshake, ShoppingBasket, GraduationCap, Star, Home, Leaf,
+  Instagram, Facebook
 } from 'lucide-react';
 
 const LOGO_URL =
@@ -97,6 +98,24 @@ const tiers = [
 
 const GIVE_AMOUNTS = ['$5', '$10', '$20', '$50', 'Other'];
 
+const socialLinks = [
+  {
+    label: 'Instagram',
+    href: 'https://www.instagram.com/pechurch100',
+    icon: Instagram,
+  },
+  {
+    label: 'TikTok',
+    href: 'https://www.tiktok.com/@pechurch100',
+    icon: null, // custom SVG below
+  },
+  {
+    label: 'Facebook',
+    href: 'https://www.facebook.com/share/1Dznek23p9/?mibextid=wwXIfr',
+    icon: Facebook,
+  },
+];
+
 const communityServices = [
   { name: 'Counseling', detail: 'Marriage · Personal · Drug Addiction', icon: HeartHandshake },
   { name: 'Weddings', detail: 'Faith-centered ceremonies for all', icon: Heart },
@@ -109,6 +128,15 @@ const communityServices = [
   { name: 'Home Visit Ministry', detail: 'Meeting people where they are', icon: Home },
   { name: 'Community Garden', detail: 'Growing together, nourishing all', icon: Leaf },
 ];
+
+/* ─── TikTok Icon ─── */
+function TikTokIcon({ size = 20 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-2.88 2.5 2.89 2.89 0 0 1-2.89-2.89 2.89 2.89 0 0 1 2.89-2.89c.28 0 .54.04.79.1V9.01a6.27 6.27 0 0 0-.79-.05 6.34 6.34 0 0 0-6.34 6.34 6.34 6.34 0 0 0 6.34 6.34 6.34 6.34 0 0 0 6.33-6.34V8.69a8.18 8.18 0 0 0 4.78 1.52V6.73a4.85 4.85 0 0 1-1.01-.04z" />
+    </svg>
+  );
+}
 
 /* ─── Header ─── */
 function Header() {
@@ -542,6 +570,21 @@ function App() {
               </a>
             ))}
           </nav>
+          <div className="social-links" data-testid="social-links">
+            {socialLinks.map(({ label, href, icon: Icon }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="social-btn"
+                data-testid={`social-${label.toLowerCase()}`}
+              >
+                {Icon ? <Icon size={18} /> : <TikTokIcon size={18} />}
+              </a>
+            ))}
+          </div>
           <small data-testid="footer-copyright">© 2026 Positive Energy Church. All rights reserved.</small>
         </div>
       </footer>
