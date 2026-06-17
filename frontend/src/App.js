@@ -1,0 +1,507 @@
+import React, { useEffect, useState } from 'react';
+import './App.css';
+import {
+  Heart, Music, HandHeart, BookOpen, Users, Sprout,
+  ShieldCheck, Sparkles, Menu, X, PlayCircle, Gift,
+  ShoppingBag, ArrowRight, CheckCircle2
+} from 'lucide-react';
+
+const LOGO_URL =
+  'https://customer-assets.emergentagent.com/job_pe-church-onepager/artifacts/9pjhyoxc_PEC%20Logo%202.jpeg';
+
+const navLinks = [
+  { label: 'About', href: '#why' },
+  { label: 'Live', href: '#services' },
+  { label: 'Join', href: '#join' },
+  { label: 'Give', href: '#give' },
+  { label: 'Shop', href: '#shop' },
+];
+
+const stats = [
+  { number: '60%+', label: 'Growth in Christian music streaming over the last 5 years' },
+  { number: '1B+', label: 'YouVersion Bible App installs worldwide' },
+  { number: '70%', label: 'First-time visitors check a church website before attending' },
+];
+
+const pillars = [
+  { name: 'Kindness', icon: Heart, body: 'Lead with compassion and respect. Kindness is the simplest and most powerful expression of positive energy.' },
+  { name: 'Service', icon: HandHeart, body: 'Transform positive energy into action. Service is one of the highest forms of spiritual practice.' },
+  { name: 'Wisdom', icon: BookOpen, body: 'Commit to lifelong learning from all traditions. Stay curious, teachable, and open to growth.' },
+  { name: 'Gratitude', icon: Sparkles, body: 'Recognize blessings and opportunities, especially in hard seasons. Gratitude shifts everything.' },
+  { name: 'Integrity', icon: ShieldCheck, body: 'Align your actions with your values. Always. Leaders serve first and lead second.' },
+  { name: 'Community', icon: Users, body: 'Support and uplift one another as The Beat. Make your energy the uplifting kind.' },
+  { name: 'Growth', icon: Sprout, body: 'Pursue continual personal and spiritual development. Stay open to grow.' },
+];
+
+const services = [
+  ['Saturday', '6:00 AM', 'Music stream begins: all genres, all energy'],
+  ['Saturday', '1:00 PM', 'LIVE SERVICE: online every week, in-person every 3rd Saturday'],
+  ['Saturday', '2:00 PM', 'Music stream resumes through midnight'],
+  ['Sunday', '6:00 AM', 'Saturday stream rebroadcast begins'],
+  ['Sunday', '1:00 PM', 'Saturday service replay: same energy, second chance'],
+  ['Sunday', '2:00 PM', 'Music stream continues through midnight'],
+];
+
+const joinSteps = [
+  ['01', 'Fill out the form', 'Name, email, and where you are coming from.'],
+  ['02', 'Get the eBook instantly', 'Positive Energy: A Spiritual Guide for All People.'],
+  ['03', 'Set up a contribution', 'Optional giving through Stripe, any amount.'],
+  ['04', 'Unlock the course library', '$20+/month unlocks the full 43-module spiritual course.'],
+  ['05', 'Welcome message arrives', 'The AI Community Leader reaches out instantly.'],
+  ['06', 'Join a Listening Circle', 'Meet The Beat, your online spiritual community.'],
+];
+
+const tiers = [
+  {
+    name: 'The Beat Member',
+    price: 'Free',
+    badge: '',
+    featured: false,
+    features: [
+      'Positive Energy eBook',
+      'All Saturday live services',
+      'Weekend music stream',
+      'One free course preview lesson',
+      'Welcome into The Beat',
+    ],
+  },
+  {
+    name: 'Beat Member +',
+    price: '$20+/mo',
+    badge: 'Most Popular',
+    featured: true,
+    features: [
+      'Everything in Free',
+      'Full 43-module course library',
+      'Guided cohort priority',
+      'Weekly spiritual practices',
+      'Direct community access',
+    ],
+  },
+  {
+    name: 'Guided Cohort',
+    price: '$79/qtr',
+    badge: 'Deep Dive',
+    featured: false,
+    features: [
+      'Everything in Beat Member +',
+      'Quarterly guided small group',
+      'Facilitator-led sessions',
+      'Chapter deep-dives',
+      'Optional upgrade path',
+    ],
+  },
+];
+
+const GIVE_AMOUNTS = ['$5', '$10', '$20', '$50', 'Other'];
+
+/* ─── Header ─── */
+function Header() {
+  const [open, setOpen] = useState(false);
+
+  return (
+    <header className="nav-shell" data-testid="main-nav">
+      <a className="brand" href="#hero" aria-label="Positive Energy Church home" data-testid="nav-brand">
+        <img src={LOGO_URL} alt="Positive Energy Church" className="nav-logo" />
+        <span>PE Church</span>
+      </a>
+
+      <nav className="desktop-nav" aria-label="Main navigation">
+        {navLinks.map((link) => (
+          <a key={link.href} href={link.href} data-testid={`nav-link-${link.label.toLowerCase()}`}>
+            {link.label}
+          </a>
+        ))}
+      </nav>
+
+      <a className="nav-cta" href="#join" data-testid="nav-join-cta">
+        Join The Beat
+      </a>
+
+      <button
+        className="menu-btn"
+        onClick={() => setOpen(!open)}
+        aria-label="Toggle menu"
+        data-testid="mobile-menu-toggle"
+      >
+        {open ? <X size={22} /> : <Menu size={22} />}
+      </button>
+
+      {open && (
+        <div className="mobile-menu" data-testid="mobile-menu">
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setOpen(false)}
+              data-testid={`mobile-nav-${link.label.toLowerCase()}`}
+            >
+              {link.label}
+            </a>
+          ))}
+          <a
+            className="mobile-cta"
+            href="#join"
+            onClick={() => setOpen(false)}
+            data-testid="mobile-join-cta"
+          >
+            Join The Beat
+          </a>
+        </div>
+      )}
+    </header>
+  );
+}
+
+/* ─── App ─── */
+function App() {
+  const [joined, setJoined] = useState(false);
+  const [selectedAmount, setSelectedAmount] = useState('$10');
+
+  /* Scroll-reveal */
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) entry.target.classList.add('is-visible');
+        });
+      },
+      { threshold: 0.1 }
+    );
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  }, []);
+
+  const submitJoin = (e) => {
+    e.preventDefault();
+    setJoined(true);
+  };
+
+  return (
+    <>
+      <Header />
+      <main>
+
+        {/* ── Hero ── */}
+        <section id="hero" className="hero section-pad" data-testid="hero-section">
+          <div className="hero-watermark" aria-hidden="true">
+            <img src={LOGO_URL} alt="" className="watermark-img" />
+          </div>
+          <div className="hero-glow" />
+          <div className="container hero-inner">
+            <img src={LOGO_URL} alt="Positive Energy Church Logo" className="hero-logo" />
+            <p className="eyebrow">High Spirits. Deep Roots. Total Love.</p>
+            <h1>Positive <span>Energy</span> Church</h1>
+            <p className="hero-copy">
+              A music-first spiritual community, open to seekers, believers, and skeptics.
+              No doctrine required. Just positive energy, good music, and radical kindness.
+            </p>
+            <div className="hero-actions">
+              <a className="btn primary" href="#join" data-testid="hero-join-cta">
+                Join The Beat: Free <ArrowRight size={18} />
+              </a>
+              <a className="btn secondary" href="#services" data-testid="hero-watch-cta">
+                Watch Live <PlayCircle size={18} />
+              </a>
+            </div>
+            <p className="service-line">
+              Every Saturday 1:00 PM &middot; Online &amp; In-Person every 3rd Saturday &middot; positiveenergychurch.com
+            </p>
+          </div>
+        </section>
+
+        {/* ── Stats ── */}
+        <section id="stats" className="stats-strip" data-testid="stats-section">
+          <div className="container stats-grid">
+            {stats.map((stat) => (
+              <div
+                className="stat-card reveal"
+                key={stat.number}
+                data-testid={`stat-card-${stat.number.replace(/[^a-z0-9]/gi, '')}`}
+              >
+                <strong>{stat.number}</strong>
+                <span>{stat.label}</span>
+              </div>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Why PE Church ── */}
+        <section id="why" className="section-pad why-section" data-testid="why-section">
+          <div className="container split-grid">
+            <div className="reveal">
+              <p className="section-label">Our Purpose</p>
+              <h2>The music is already playing.</h2>
+              <p>
+                People are not searching for a church. They are searching for something that makes them
+                feel less alone. Worship music is reaching secular audiences on TikTok and Spotify at
+                scale, not because people seek religion, but because the music moves them.
+              </p>
+              <p>
+                Positive Energy Church was founded in 2020 on a simple belief: every person carries a
+                spark of divine energy, and when that energy is awakened and shared, it becomes a
+                healing force for the world.
+              </p>
+            </div>
+            <aside className="quote-card reveal" data-testid="founder-quote">
+              <p>"Spirituality is a frequency, and we're here to help you tune in."</p>
+              <span>Minister Ty "GWY" Wilson, Founder</span>
+              <ul>
+                <li>No doctrine required</li>
+                <li>All backgrounds welcome</li>
+                <li>Music-first, judgment-free</li>
+                <li>Service as spiritual practice</li>
+                <li>Community over ceremony</li>
+              </ul>
+            </aside>
+          </div>
+        </section>
+
+        {/* ── Seven Pillars ── */}
+        <section id="pillars" className="section-pad dark-panel" data-testid="pillars-section">
+          <div className="container center-head reveal">
+            <p className="section-label">The Practice</p>
+            <h2>The Seven Pillars of Positive Energy</h2>
+            <p>These are not rules. They are practices. Habits. Commitments.</p>
+          </div>
+          <div className="container pillars-grid">
+            {pillars.map(({ name, icon: Icon, body }) => (
+              <article
+                className="pillar-card reveal"
+                key={name}
+                data-testid={`pillar-${name.toLowerCase()}`}
+              >
+                <Icon size={26} />
+                <h3>{name}</h3>
+                <p>{body}</p>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Live Services ── */}
+        <section id="services" className="section-pad services-section" data-testid="services-section">
+          <div className="container split-grid wide-left">
+            <div className="reveal">
+              <p className="section-label">Live Services</p>
+              <h2>Saturday is the heartbeat.</h2>
+              <div className="schedule-card">
+                {services.map(([day, time, event]) => (
+                  <div className="schedule-row" key={`${day}-${time}`}>
+                    <b>{day}</b>
+                    <strong>{time}</strong>
+                    <span>{event}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <aside className="watch-card reveal" data-testid="watch-card">
+              <Music size={32} />
+              <h3>Watch This Saturday</h3>
+              <p>
+                Join us live on YouTube and Facebook every Saturday at 1 PM.
+                Free to attend. No sign-up required.
+              </p>
+              <div className="button-stack">
+                <a className="btn primary" href="#join" data-testid="watch-live-btn">Watch Live</a>
+                <a className="btn secondary" href="#services" data-testid="view-replays-btn">View Replays</a>
+              </div>
+              <small>
+                No congregation photos during services. The Beat shares their own images on their own terms.
+              </small>
+            </aside>
+          </div>
+        </section>
+
+        {/* ── Join The Beat ── */}
+        <section id="join" className="section-pad join-section" data-testid="join-section">
+          <div className="container split-grid">
+            <div className="reveal">
+              <p className="section-label">Join The Beat</p>
+              <h2>Start with the free eBook. Stay for the energy.</h2>
+              <div className="step-list">
+                {joinSteps.map(([num, title, body]) => (
+                  <div className="step" key={num} data-testid={`step-${num}`}>
+                    <span>{num}</span>
+                    <div>
+                      <strong>{title}</strong>
+                      <p>{body}</p>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <form className="join-form reveal" onSubmit={submitJoin} data-testid="join-form">
+              <h3>Get My Free eBook</h3>
+              <label>
+                First Name
+                <input required placeholder="Your first name" data-testid="join-firstname-input" />
+              </label>
+              <label>
+                Email Address
+                <input
+                  required
+                  type="email"
+                  placeholder="you@example.com"
+                  data-testid="join-email-input"
+                />
+              </label>
+              <label>
+                Where are you coming from?
+                <select defaultValue="" data-testid="join-source-select">
+                  <option value="" disabled>Choose one</option>
+                  <option>Seeking spiritual community</option>
+                  <option>Love music and worship</option>
+                  <option>Invited by a friend</option>
+                  <option>Curious, but skeptical</option>
+                  <option>Returning to faith</option>
+                  <option>Rather not say</option>
+                </select>
+              </label>
+              <button className="btn primary" type="submit" data-testid="join-submit-btn">
+                Join The Beat: Get My Free eBook
+              </button>
+              {joined && (
+                <p className="success" data-testid="join-success-msg">
+                  Welcome to The Beat! Check your email for your free eBook.
+                </p>
+              )}
+            </form>
+          </div>
+        </section>
+
+        {/* ── Membership ── */}
+        <section id="membership" className="section-pad dark-panel" data-testid="membership-section">
+          <div className="container center-head reveal">
+            <p className="section-label">Membership</p>
+            <h2>Choose your level of connection.</h2>
+          </div>
+          <div className="container tiers-grid">
+            {tiers.map((tier) => (
+              <article
+                className={`tier-card reveal${tier.featured ? ' featured' : ''}`}
+                key={tier.name}
+                data-testid={`tier-${tier.name.toLowerCase().replace(/\s+/g, '-').replace(/\+/g, 'plus')}`}
+              >
+                {tier.badge && <span className="badge">{tier.badge}</span>}
+                <h3>{tier.name}</h3>
+                <strong
+                  className="price"
+                  data-testid={`tier-price-${tier.name.toLowerCase().replace(/[\s+]/g, '-')}`}
+                >
+                  {tier.price}
+                </strong>
+                <ul>
+                  {tier.features.map((feature) => (
+                    <li key={feature}>
+                      <CheckCircle2 size={17} />
+                      {feature}
+                    </li>
+                  ))}
+                </ul>
+                <a
+                  className="btn secondary"
+                  href="#join"
+                  data-testid={`tier-select-${tier.name.toLowerCase().replace(/[\s+]/g, '-')}`}
+                >
+                  Select Tier
+                </a>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        {/* ── Give ── */}
+        <section id="give" className="section-pad give-section" data-testid="give-section">
+          <div className="container split-grid">
+            <div className="reveal">
+              <p className="section-label">Give</p>
+              <h2>Your giving is positive energy in action.</h2>
+              <p>
+                Every contribution funds our music, outreach events, and community programs.
+                Any amount makes a difference. Recurring giving keeps The Beat going.
+              </p>
+            </div>
+            <div className="give-card reveal" data-testid="give-card">
+              <div className="amounts">
+                {GIVE_AMOUNTS.map((amt) => (
+                  <button
+                    key={amt}
+                    type="button"
+                    className={amt === selectedAmount ? 'active' : ''}
+                    onClick={() => setSelectedAmount(amt)}
+                    data-testid={`give-amount-${amt.replace('$', '').toLowerCase()}`}
+                  >
+                    {amt}
+                  </button>
+                ))}
+              </div>
+              <a
+                className="btn primary"
+                href="https://stripe.com"
+                target="_blank"
+                rel="noreferrer"
+                data-testid="give-stripe-btn"
+              >
+                Give Now via Stripe <Gift size={18} />
+              </a>
+              <small>Secure via Stripe &middot; Recurring available &middot; Tax-deductible</small>
+            </div>
+          </div>
+        </section>
+
+        {/* ── Shop ── */}
+        <section id="shop" className="section-pad shop-section" data-testid="shop-section">
+          <div className="container split-grid">
+            <div className="reveal">
+              <p className="section-label">#WearYourFrequency</p>
+              <h2>Positive Energy, on your chest.</h2>
+              <p>
+                The PE clothing line gives The Beat a visible signal.
+                T-shirts, hoodies, and hats via print-on-demand.
+              </p>
+              <a className="btn primary" href="#shop" data-testid="shop-now-btn">
+                Shop Now <ShoppingBag size={18} />
+              </a>
+            </div>
+            <div className="merch-card reveal" data-testid="merch-card">
+              <img src={LOGO_URL} alt="Positive Energy Church Clothing Line" className="merch-logo" />
+              <h3>Positive Energy</h3>
+              <p>Clothing Line</p>
+              <span>#WEARYOURFREQUENCY</span>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      {/* ── Footer ── */}
+      <footer data-testid="footer">
+        <div className="container footer-inner">
+          <div className="footer-brand">
+            <img src={LOGO_URL} alt="PE Church Logo" className="footer-logo" />
+            <div>
+              <strong>Positive Energy Church</strong>
+              <p>High Spirits. Deep Roots. Total Love.</p>
+            </div>
+          </div>
+          <nav aria-label="Footer navigation">
+            {navLinks.map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                data-testid={`footer-link-${link.label.toLowerCase()}`}
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+          <small>© 2026 Positive Energy Church. All rights reserved.</small>
+        </div>
+      </footer>
+    </>
+  );
+}
+
+export default App;
