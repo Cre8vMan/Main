@@ -479,7 +479,7 @@ function App() {
       {/* ── Footer ── */}
       <footer data-testid="footer">
         <div className="container footer-inner">
-          <div className="footer-brand">
+          <div className="footer-brand" data-testid="footer-brand">
             <img src={LOGO_URL} alt="PE Church Logo" className="footer-logo" />
             <div>
               <strong>Positive Energy Church</strong>
@@ -497,7 +497,7 @@ function App() {
               </a>
             ))}
           </nav>
-          <small>© 2026 Positive Energy Church. All rights reserved.</small>
+          <small data-testid="footer-copyright">© 2026 Positive Energy Church. All rights reserved.</small>
         </div>
       </footer>
     </>
