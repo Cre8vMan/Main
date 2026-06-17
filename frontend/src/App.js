@@ -22,7 +22,7 @@ const navLinks = [
 
 const stats = [
   { number: '60%+', label: 'Growth in Christian music streaming over the last 5 years' },
-  { number: '10K+', label: 'Bible App installs worldwide' },
+  { number: '10K+', label: 'People reached through our music streaming' },
   { number: '70%', label: 'First-time visitors check a church website before attending' },
 ];
 
