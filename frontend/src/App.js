@@ -3,7 +3,8 @@ import './App.css';
 import {
   Heart, Music, HandHeart, BookOpen, Users, Sprout,
   ShieldCheck, Sparkles, Menu, X, PlayCircle, Gift,
-  ShoppingBag, ArrowRight, CheckCircle2
+  ShoppingBag, ArrowRight, CheckCircle2,
+  HeartHandshake, ShoppingBasket, GraduationCap, Star, Home, Leaf
 } from 'lucide-react';
 
 const LOGO_URL =
@@ -12,6 +13,7 @@ const LOGO_URL =
 const navLinks = [
   { label: 'About', href: '#why' },
   { label: 'Live', href: '#services' },
+  { label: 'Community', href: '#community' },
   { label: 'Join', href: '#join' },
   { label: 'Give', href: '#give' },
   { label: 'Shop', href: '#shop' },
@@ -94,6 +96,19 @@ const tiers = [
 ];
 
 const GIVE_AMOUNTS = ['$5', '$10', '$20', '$50', 'Other'];
+
+const communityServices = [
+  { name: 'Counseling', detail: 'Marriage · Personal · Drug Addiction', icon: HeartHandshake },
+  { name: 'Weddings', detail: 'Faith-centered ceremonies for all', icon: Heart },
+  { name: 'Community Food Pantry', detail: 'Feeding families in need', icon: ShoppingBasket },
+  { name: 'After-School Tutoring', detail: 'Academic support for youth', icon: GraduationCap },
+  { name: 'Youth Mentorship', detail: 'Guiding the next generation', icon: Star },
+  { name: 'Grief Support Circle', detail: 'Walk through loss together', icon: HandHeart },
+  { name: 'Prayer & Encouragement', detail: 'Lifting you in every season', icon: Sparkles },
+  { name: 'Songwriting for Healing', detail: 'Workshops using music to heal', icon: Music },
+  { name: 'Home Visit Ministry', detail: 'Meeting people where they are', icon: Home },
+  { name: 'Community Garden', detail: 'Growing together, nourishing all', icon: Leaf },
+];
 
 /* ─── Header ─── */
 function Header() {
@@ -310,6 +325,36 @@ function App() {
                 No congregation photos during services. The Beat shares their own images on their own terms.
               </small>
             </aside>
+          </div>
+        </section>
+
+        {/* ── Community Services ── */}
+        <section id="community" className="section-pad community-section" data-testid="community-section">
+          <div className="container center-head reveal">
+            <p className="section-label">Outreach</p>
+            <h2>Positive energy shows up in action.</h2>
+            <p>
+              We meet people where they are — in grief, in need, in growth, and in celebration.
+              These are the ways The Beat serves our community beyond Sunday.
+            </p>
+          </div>
+          <div className="container community-grid">
+            {communityServices.map(({ name, detail, icon: Icon }) => (
+              <article
+                className="community-card reveal"
+                key={name}
+                data-testid={`service-${name.toLowerCase().replace(/[\s&/]+/g, '-')}`}
+              >
+                <div className="community-icon"><Icon size={28} /></div>
+                <h3>{name}</h3>
+                <p>{detail}</p>
+              </article>
+            ))}
+          </div>
+          <div className="container community-cta reveal">
+            <a className="btn primary" href="#join" data-testid="community-join-cta">
+              Get Involved <ArrowRight size={18} />
+            </a>
           </div>
         </section>
 
