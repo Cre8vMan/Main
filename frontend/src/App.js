@@ -444,7 +444,7 @@ function App() {
                 rel="noreferrer"
                 data-testid="give-stripe-btn"
               >
-                Give Now via Stripe <Gift size={18} />
+                Give Now <Gift size={18} />
               </a>
               <small>Secure via Stripe &middot; Recurring available &middot; Tax-deductible</small>
             </div>
