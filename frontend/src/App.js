@@ -557,6 +557,10 @@ function App() {
             <div>
               <strong>Positive Energy Church</strong>
               <p>High Spirits. Deep Roots. Total Love.</p>
+              <p className="footer-contact" data-testid="footer-address">26243 State Hwy 51, Wagoner OK 74467</p>
+              <p className="footer-contact" data-testid="footer-phone">
+                <a href="tel:+15392541096">539-254-1096</a>
+              </p>
             </div>
           </div>
           <nav aria-label="Footer navigation">

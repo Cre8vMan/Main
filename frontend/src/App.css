@@ -827,10 +827,23 @@ footer {
 }
 
 .footer-brand p {
-  margin: 0;
+  margin: 0 0 4px;
   color: rgba(255, 255, 255, 0.4);
   font-size: 12px;
 }
+
+.footer-contact {
+  font-size: 12px !important;
+  color: rgba(255, 255, 255, 0.4) !important;
+  margin: 2px 0 0 !important;
+}
+
+.footer-contact a {
+  color: rgba(255, 255, 255, 0.5);
+  transition: color 0.2s ease;
+}
+
+.footer-contact a:hover { color: var(--gold); }
 
 .footer-inner nav {
   display: flex;
