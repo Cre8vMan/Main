@@ -5,7 +5,7 @@ import {
   ShieldCheck, Sparkles, Menu, X, PlayCircle, Gift,
   ShoppingBag, ArrowRight, CheckCircle2,
   HeartHandshake, ShoppingBasket, GraduationCap, Star, Home, Leaf,
-  Instagram, Facebook
+  Instagram, Facebook, Compass, Target, CalendarDays
 } from 'lucide-react';
 
 const LOGO_URL =
@@ -113,6 +113,79 @@ const socialLinks = [
     label: 'Facebook',
     href: 'https://www.facebook.com/share/1Dznek23p9/?mibextid=wwXIfr',
     icon: Facebook,
+  },
+];
+
+const productsServices = [
+  {
+    name: 'Faith-Based Counseling',
+    price: '$250 – $5,000',
+    icon: HeartHandshake,
+    description:
+      'Individual, couples, family, grief, stress, and spiritual counseling rooted in healing, restoration, and practical life guidance.',
+  },
+  {
+    name: 'PE Retreats',
+    price: '$350 – $2,500',
+    icon: Compass,
+    description:
+      'Weekend or multi-day retreats focused on renewal, prayer, music healing, meditation, worship, rest, and personal breakthrough.',
+  },
+  {
+    name: 'Music Healing Sessions',
+    price: '$75 – $750',
+    icon: Music,
+    description:
+      'Live music, sound therapy, worship, guided reflection, and positive energy sessions designed to help people release stress and reconnect spiritually.',
+  },
+  {
+    name: 'Life Coaching & Spiritual Mentorship',
+    price: '$150 – $3,000',
+    icon: Target,
+    description:
+      'One-on-one guidance for purpose, discipline, faith, emotional growth, relationships, and rebuilding life direction.',
+  },
+  {
+    name: 'Workshops & Classes',
+    price: '$25 – $500',
+    icon: BookOpen,
+    description:
+      'Classes on marriage, parenting, financial stewardship, emotional wellness, forgiveness, leadership, prayer, and personal development.',
+  },
+  {
+    name: 'Prayer & Intercession Services',
+    price: 'Free – $200',
+    icon: Sparkles,
+    description:
+      'Scheduled prayer calls, private prayer appointments, healing prayer, group intercession, and emergency spiritual support.',
+  },
+  {
+    name: 'Youth & Family Programs',
+    price: 'Free – $300',
+    icon: Users,
+    description:
+      'Programs for children, teens, young adults, and families centered around character, creativity, faith, confidence, and community.',
+  },
+  {
+    name: 'Community Outreach Services',
+    price: 'Free / Donation-Based',
+    icon: Heart,
+    description:
+      'Food drives, clothing drives, resource assistance, mentoring, volunteer programs, and support for families in need.',
+  },
+  {
+    name: 'PE Church Merchandise',
+    price: '$15 – $150',
+    icon: ShoppingBag,
+    description:
+      'Branded apparel, devotionals, journals, candles, music, bracelets, books, and faith-based lifestyle products.',
+  },
+  {
+    name: 'Events & Experiences',
+    price: '$25 – $500',
+    icon: CalendarDays,
+    description:
+      'Worship nights, healing nights, conferences, brunches, family days, concerts, speaker events, and community gatherings.',
   },
 ];
 
@@ -382,6 +455,42 @@ function App() {
           <div className="container community-cta reveal">
             <a className="btn primary" href="#join" data-testid="community-join-cta">
               Get Involved <ArrowRight size={18} />
+            </a>
+          </div>
+        </section>
+
+        {/* ── Products & Services ── */}
+        <section id="offerings" className="section-pad offerings-section" data-testid="offerings-section">
+          <div className="container center-head reveal">
+            <p className="section-label">Products &amp; Services</p>
+            <h2>Everything we offer, in one place.</h2>
+            <p>
+              From counseling to retreats, coaching to concerts — we are here to serve
+              every season of your journey.
+            </p>
+          </div>
+          <div className="container offerings-grid">
+            {productsServices.map(({ name, price, icon: Icon, description }) => (
+              <article
+                className="offering-card reveal"
+                key={name}
+                data-testid={`offering-${name.toLowerCase().replace(/[\s&/]+/g, '-')}`}
+              >
+                <div className="offering-top">
+                  <div className="offering-icon"><Icon size={26} /></div>
+                  <span className="offering-price" data-testid={`offering-price-${name.toLowerCase().replace(/[\s&/]+/g, '-')}`}>{price}</span>
+                </div>
+                <h3>{name}</h3>
+                <p>{description}</p>
+                <a className="offering-link" href="#join" data-testid={`offering-cta-${name.toLowerCase().replace(/[\s&/]+/g, '-')}`}>
+                  Learn More <ArrowRight size={14} />
+                </a>
+              </article>
+            ))}
+          </div>
+          <div className="container community-cta reveal" style={{ marginTop: '20px' }}>
+            <a className="btn primary" href="#join" data-testid="offerings-join-cta">
+              Get Started <ArrowRight size={18} />
             </a>
           </div>
         </section>
